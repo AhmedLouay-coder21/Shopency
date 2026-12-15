@@ -15,6 +15,7 @@
     "@react-three/fiber": "^9.8.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "styled-components": "^6.7.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
@@ -24,6 +25,9 @@
     "oxlint": "^1.98.0",
     "vite": "catalog:",
     "vite-plus": "catalog:"
+  },
+  "resolutions": {
+    "styled-components": "^6"
   },
   "devEngines": {
     "packageManager": {

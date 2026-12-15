@@ -13,7 +13,7 @@ function Models() {
     return list[randomIndex];
   });
   return (
-    <div style={{ width: "75vw", height: "75vh" }}>
+    <div style={{ width: "75vw", height: "75vh", margin: "0 auto" }}>
       <Canvas>
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 5, 5]} intensity={2} />
