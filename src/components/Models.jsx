@@ -1,30 +1,23 @@
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Environment, OrbitControls } from "@react-three/drei";
-import AirPods from "./Models/AirPods";
-import PS5 from "./Models/PS5";
-import XboxController from "./Models/XboxController";
-import { useState } from "react";
+import { Bounds, Center, Environment, OrbitControls } from "@react-three/drei";
 
-function Models() {
-  const list = [AirPods, PS5, XboxController];
-  const [RandomDevice] = useState(() => {
-    const randomIndex = Math.floor(Math.random() * list.length);
-    return list[randomIndex];
-  });
+function Models({ model: Model }) {
   return (
-    <div style={{ width: "75vw", height: "75vh", margin: "0 auto" }}>
-      <Canvas>
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[5, 5, 5]} intensity={2} />
-        <directionalLight position={[-5, 2, -5]} intensity={1} />
-        <Suspense fallback={null}>
-          <RandomDevice />
-          <Environment preset="city" />
-        </Suspense>
-        <OrbitControls enableZoom={false} />
-      </Canvas>
-    </div>
+    <Canvas camera={{ fov: 45 }} dpr={[1, 2]}>
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[5, 5, 5]} intensity={2} />
+      <directionalLight position={[-5, 2, -5]} intensity={1} />
+      <Suspense fallback={null}>
+        <Bounds fit observe margin={1.3}>
+          <Center>
+            <Model />
+          </Center>
+        </Bounds>
+        <Environment preset="city" />
+      </Suspense>
+      <OrbitControls makeDefault enableZoom={false} enablePan={false} />
+    </Canvas>
   );
 }
 

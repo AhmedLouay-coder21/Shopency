@@ -29,7 +29,7 @@ function XboxController() {
   return (
     <group ref={ref}>
       <Center>
-        <primitive object={gltf.scene} scale={4} />
+        <primitive object={gltf.scene} scale={6} />
       </Center>
     </group>
   );
