@@ -23,7 +23,7 @@ function PS5() {
     }
   });
 
-  return <primitive ref={ref} object={gltf.scene} scale={3.2} />;
+  return <primitive ref={ref} object={gltf.scene} scale={10} />;
 }
 
 export default PS5;

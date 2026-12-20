@@ -2,11 +2,11 @@ import styled from "styled-components";
 
 export const Logo = styled.h1`
   font-family: "Rubik Glitch", system-ui;
-  font-size: 2rem;
+  font-size: clamp(1rem, 5vw, 2rem);
   font-weight: 400;
-  min-width: 100px;
-  height: 35px;
-  line-height: 35px;
+  margin: 0;
+  min-width: 0;
+  line-height: 1.2;
   text-align: center;
   white-space: nowrap;
   color: #f739c5;

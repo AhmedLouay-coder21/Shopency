@@ -14,3 +14,10 @@ export const Button = styled.button`
     0 0 6px #f739c5,
     0 0 14px #f739c5;
 `;
+export const GeneralButton = styled(Button)`
+  color: black;
+  width: 175px;
+  border-radius: 5px;
+  height: 40px;
+  background-color: #f739c5;
+`;

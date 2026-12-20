@@ -9,7 +9,7 @@ function Models({ model: Model }) {
       <directionalLight position={[5, 5, 5]} intensity={2} />
       <directionalLight position={[-5, 2, -5]} intensity={1} />
       <Suspense fallback={null}>
-        <Bounds fit observe margin={1.3}>
+        <Bounds fit margin={1.3}>
           <Center>
             <Model />
           </Center>
