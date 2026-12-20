@@ -1,1 +1,1 @@
-vp staged
+cd Shopency.Web && vp staged
