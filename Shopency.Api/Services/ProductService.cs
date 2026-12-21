@@ -23,8 +23,11 @@ namespace Shopency.Api.Services
                     product.Id,
                     product.Name,
                     product.Price,
+                    product.CurrencyCode,
                     product.Description,
-                    product.ImageUrl))
+                    product.ImageUrl,
+                    product.BackgroundUrl,
+                    product.ModelKey))
                 .ToListAsync(cancellationToken);
         }
 
@@ -37,8 +40,11 @@ namespace Shopency.Api.Services
                     product.Id,
                     product.Name,
                     product.Price,
+                    product.CurrencyCode,
                     product.Description,
-                    product.ImageUrl))
+                    product.ImageUrl,
+                    product.BackgroundUrl,
+                    product.ModelKey))
                 .FirstOrDefaultAsync(cancellationToken);
         }
     }

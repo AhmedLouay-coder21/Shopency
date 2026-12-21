@@ -29,21 +29,67 @@ namespace Shopency.Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("BackgroundUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CurrencyCode")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)")
+                        .HasDefaultValue("USD");
+
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ModelKey")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Price")
-                        .HasColumnType("int");
+                    b.Property<decimal>("Price")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.HasKey("Id");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BackgroundUrl = "/Products_Backgrounds/image1.png",
+                            CurrencyCode = "USD",
+                            Description = "Wireless earbuds with a compact charging case. Quick pairing, clear sound, and all-day battery with case top-ups.",
+                            ModelKey = "airPods",
+                            Name = "Airpods",
+                            Price = 249m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BackgroundUrl = "/Products_Backgrounds/image5.png",
+                            CurrencyCode = "USD",
+                            Description = "Sony Interactive Entertainment's ninth-generation home video game console, first launched in November 2020, built around fast SSD loading, 4K gaming, ray tracing, and the tactile DualSense wireless controller.",
+                            ModelKey = "ps5",
+                            Name = "Playstation 5",
+                            Price = 649m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BackgroundUrl = "/Products_Backgrounds/image2.png",
+                            CurrencyCode = "USD",
+                            Description = "Microsoft's main gamepad for Xbox Series X|S and Xbox One, built with an asymmetric thumbstick layout, sculpted ergonomic grips, and multi-device wireless support",
+                            ModelKey = "xboxController",
+                            Name = "Xbox Controller",
+                            Price = 64.99m
+                        });
                 });
 #pragma warning restore 612, 618
         }

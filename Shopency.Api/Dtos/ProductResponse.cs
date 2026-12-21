@@ -4,6 +4,9 @@ namespace Shopency.Api.Dtos;
 public sealed record ProductResponse(
     int Id,
     string? Name,
-    int Price,
+    decimal Price,
+    string CurrencyCode,
     string? Description,
-    string? ImageUrl);
+    string? ImageUrl,
+    string? BackgroundUrl,
+    string? ModelKey);

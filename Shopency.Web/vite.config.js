@@ -3,6 +3,11 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    proxy: {
+      "/api": "http://localhost:5057",
+    },
+  },
   staged: {
     "*": "vp check --fix",
   },
