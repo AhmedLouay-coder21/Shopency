@@ -1,0 +1,10 @@
+﻿using Shopency.Api.Dtos;
+
+namespace Shopency.Api.Interfaces
+{
+    public interface IProductService
+    {
+        Task<IReadOnlyList<ProductResponse>> GetAllProductsAsync(CancellationToken cancellationToken);
+        Task<ProductResponse?> GetProductByIdAsync(int id, CancellationToken cancellationToken);
+    }
+}

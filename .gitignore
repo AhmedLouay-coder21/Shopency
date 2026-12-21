@@ -1,3 +1,4 @@
+
 # Logs
 logs
 *.log
@@ -30,6 +31,27 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# .NET build output
+[Bb]in/
+[Oo]bj/
+.vs/
+artifacts/
+TestResults/
+coverage/
+
+# Visual Studio user-specific files
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet package files
+*.nupkg
+*.snupkg
+
+# Publish settings that may contain credentials
+*.publishsettings
+*.azurePubxml
 
 # Personal guide and project features written by me
 /components.md

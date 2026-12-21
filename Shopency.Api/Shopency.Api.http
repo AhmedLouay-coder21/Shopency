@@ -1,0 +1,13 @@
+@Shopency.Api_HostAddress = http://localhost:5057
+
+### Get all products
+GET {{Shopency.Api_HostAddress}}/api/products
+Accept: application/json
+
+### Get an existing product
+GET {{Shopency.Api_HostAddress}}/api/products/1
+Accept: application/json
+
+### Get a product that does not exist
+GET {{Shopency.Api_HostAddress}}/api/products/999999
+Accept: application/json
