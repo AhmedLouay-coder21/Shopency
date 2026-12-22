@@ -19,7 +19,7 @@ function NavBar() {
   );
 }
 
-const NavBarHeader = styled.div`
+const NavBarHeader = styled.header`
   display: flex;
   flex-wrap: nowrap;
   justify-content: space-between;
