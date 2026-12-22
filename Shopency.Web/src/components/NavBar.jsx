@@ -1,6 +1,6 @@
 import { Button } from "./Button";
 import styled from "styled-components";
-import { Logo } from "./Models/Logo";
+import { Logo } from "./Logo";
 import { useState } from "react";
 
 function NavBar() {

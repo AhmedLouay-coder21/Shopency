@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Logo } from "./Models/Logo";
+import { Logo } from "./Logo";
 
 const FooterBase = styled.footer`
   margin-top: auto;
