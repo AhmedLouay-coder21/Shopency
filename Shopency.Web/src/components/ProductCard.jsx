@@ -69,7 +69,7 @@ const Description = styled.p`
 function ProductCard({
   name,
   price,
-  model,
+  model = "",
   description,
   image,
   imageAlt,

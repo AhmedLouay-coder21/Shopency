@@ -20,7 +20,9 @@ export function HomePageCards() {
 
     async function loadProducts() {
       try {
-        const response = await fetch("/api/products", { signal: controller.signal });
+        const response = await fetch("/api/products", {
+          signal: controller.signal,
+        });
         if (!response.ok) {
           throw new Error(`Product request failed with status ${response.status}.`);
         }

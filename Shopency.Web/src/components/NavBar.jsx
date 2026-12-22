@@ -2,6 +2,8 @@ import { Button } from "./Button";
 import styled from "styled-components";
 import { Logo } from "./Logo";
 import { useState } from "react";
+import { navLinks } from "./routes";
+import { NavLink } from "react-router";
 
 function NavBar() {
   const [active, setActive] = useState("Home");
@@ -9,9 +11,15 @@ function NavBar() {
     <NavBarHeader>
       <Logo>Shopency</Logo>
       <NavLinks>
-        {["Home", "Products", "Cart"].map((label) => (
-          <NavButton key={label} $active={active === label} onClick={() => setActive(label)}>
-            {label}
+        {navLinks.map((link) => (
+          <NavButton
+            as={NavLink}
+            to={link.path}
+            key={link.id}
+            $active={active === link.id}
+            onClick={() => setActive(link.id)}
+          >
+            {link.id}
           </NavButton>
         ))}
       </NavLinks>
@@ -29,6 +37,10 @@ const NavBarHeader = styled.header`
   margin-bottom: 0;
   box-sizing: border-box;
   width: 100%;
+  position: relative;
+  z-index: 10;
+  height: var(--navbar-height);
+  box-sizing: border-box;
 `;
 
 const NavLinks = styled.div`
@@ -49,6 +61,7 @@ const NavButton = styled(Button)`
     font-size: clamp(0.65rem, 3vw, 1rem);
     white-space: nowrap;
     transition: color 0.3s ease;
+    text-decoration: none;
   }
 
   &::after {
