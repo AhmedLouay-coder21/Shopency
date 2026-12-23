@@ -15,29 +15,45 @@ const Card = styled.article`
   font-weight: 400;
   line-height: 35px;
   background-color: #1a2b4d;
+  transition: transform 0.5s;
   color: #fb85db;
   h3,
   h5 {
     margin: 10px;
     line-height: 1.2;
   }
+  &:hover {
+    transform: scale(1.1);
+  }
+  @media (max-width: 768px) {
+    zoom: 0.42;
+  }
 `;
 
 const Media = styled.div`
+  position: relative;
   display: flex;
   align-items: center;
   height: 300px;
-  background-color: #fb85db;
+  background-color: #1a2b4d;
   ${({ $bg }) =>
     $bg &&
     css`
-      background-image: linear-gradient(to top, #1a2b4d 0%, transparent 45%), url(${$bg});
-      background-size: cover;
-      background-position: center;
+      background: #1a2b4d url(${$bg}) center / cover no-repeat;
       min-height: 250px;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 -2px 0;
+        background: linear-gradient(to top, #1a2b4d 0 4px, transparent 45%);
+        pointer-events: none;
+      }
     `}
 
   img {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     height: 100%;

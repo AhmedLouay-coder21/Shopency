@@ -40,6 +40,11 @@ const PaginationNav = styled.nav`
     opacity: 0.3;
     cursor: default;
   }
+  @media (max-width: 480px) {
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    flex-wrap: wrap;
+  }
 `;
 
 function Pagination({ currentPage, totalPages, onPageChange, label }) {
