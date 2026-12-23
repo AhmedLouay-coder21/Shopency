@@ -1,7 +1,6 @@
 import styled from "styled-components";
 import Hero from "./Hero";
 import { HomePageCards } from "./HomePageCards";
-import Footer from "./Footer";
 
 const HeroSection = styled.div`
   background-image:
@@ -43,8 +42,6 @@ function HomePage() {
         <h1 style={{ color: "white", marginLeft: "50px" }}>Top products</h1>
         <HomePageCards />
       </div>
-
-      <Footer />
     </div>
   );
 }

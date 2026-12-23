@@ -1,6 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import styled from "styled-components";
 import ProductCard from "../ProductCard";
+import Pagination from "../Pagination";
+import { useProducts } from "../../hooks/useProducts";
 
 const ProductsPage = styled.div`
   display: flex;
@@ -33,12 +35,10 @@ const ProductsPage = styled.div`
     background-size: cover;
   }
 `;
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 8;
 
 function Products() {
-  const [products, setProducts] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { products, isLoading, error } = useProducts("/api/products");
   const [page, setPage] = useState(1);
 
   const totalPages = Math.ceil(products.length / PAGE_SIZE);
@@ -49,41 +49,17 @@ function Products() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadProducts() {
-      try {
-        const response = await fetch("/api/products", {
-          signal: controller.signal,
-        });
-        if (!response.ok) {
-          throw new Error(`Product request failed with status ${response.status}.`);
-        }
-
-        const data = await response.json();
-        if (!Array.isArray(data)) {
-          throw new Error("The product API returned an invalid response.");
-        }
-
-        setProducts(data);
-      } catch (requestError) {
-        if (requestError.name !== "AbortError") {
-          setError("Products could not be loaded. Please try again later.");
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    loadProducts();
-    return () => controller.abort();
-  }, []);
   return (
     <ProductsPage>
-      <h1 style={{ margin: "100px" }}>Products</h1>
+      <h1
+        style={{
+          margin: "60px 100px",
+          color: "#f739c5",
+          textShadow: "rgb(247, 57, 197) 0px 0px 6px, rgb(247, 57, 197) 0px 0px 14px",
+        }}
+      >
+        Products
+      </h1>
       <div
         style={{
           display: "flex",
@@ -127,36 +103,12 @@ function Products() {
             );
           })}
       </div>
-      {totalPages > 1 && (
-        <nav
-          aria-label="Product pages"
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: "0.5rem",
-            padding: "2rem",
-          }}
-        >
-          <button disabled={page === 1} onClick={() => goToPage(page - 1)}>
-            Previous
-          </button>
-
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-            <button
-              key={n}
-              onClick={() => goToPage(n)}
-              aria-current={n === page ? "page" : undefined}
-              style={{ fontWeight: n === page ? "bold" : "normal" }}
-            >
-              {n}
-            </button>
-          ))}
-
-          <button disabled={page === totalPages} onClick={() => goToPage(page + 1)}>
-            Next
-          </button>
-        </nav>
-      )}
+      <Pagination
+        currentPage={page}
+        totalPages={totalPages}
+        onPageChange={goToPage}
+        label="Product pages"
+      />
     </ProductsPage>
   );
 }

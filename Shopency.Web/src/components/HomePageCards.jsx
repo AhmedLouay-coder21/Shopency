@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
 import AirPods from "./Models/AirPods";
 import PS5 from "./Models/PS5";
 import XboxController from "./Models/XboxController";
+import { useProducts } from "../hooks/useProducts";
 
 const modelComponents = {
   airPods: AirPods,
@@ -11,42 +11,7 @@ const modelComponents = {
 };
 
 export function HomePageCards() {
-  const [products, setProducts] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadProducts() {
-      try {
-        const response = await fetch("/api/products/top", {
-          signal: controller.signal,
-        });
-        if (!response.ok) {
-          throw new Error(`Product request failed with status ${response.status}.`);
-        }
-
-        const data = await response.json();
-        if (!Array.isArray(data)) {
-          throw new Error("The product API returned an invalid response.");
-        }
-
-        setProducts(data);
-      } catch (requestError) {
-        if (requestError.name !== "AbortError") {
-          setError("Products could not be loaded. Please try again later.");
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    loadProducts();
-    return () => controller.abort();
-  }, []);
+  const { products, isLoading, error } = useProducts("/api/products/top");
 
   return (
     <div

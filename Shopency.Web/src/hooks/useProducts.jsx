@@ -1,0 +1,48 @@
+import { useEffect, useState } from "react";
+
+export function useProducts(endpoint) {
+  const [result, setResult] = useState({
+    endpoint: null,
+    products: [],
+    error: null,
+  });
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadProducts() {
+      try {
+        const response = await fetch(endpoint, { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(`Product request failed with status ${response.status}.`);
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data)) {
+          throw new Error("The product API returned an invalid response.");
+        }
+
+        setResult({ endpoint, products: data, error: null });
+      } catch (requestError) {
+        if (requestError.name !== "AbortError") {
+          setResult({
+            endpoint,
+            products: [],
+            error: "Products could not be loaded. Please try again later.",
+          });
+        }
+      }
+    }
+
+    loadProducts();
+    return () => controller.abort();
+  }, [endpoint]);
+
+  const isLoading = result.endpoint !== endpoint;
+
+  return {
+    products: isLoading ? [] : result.products,
+    error: isLoading ? null : result.error,
+    isLoading,
+  };
+}
