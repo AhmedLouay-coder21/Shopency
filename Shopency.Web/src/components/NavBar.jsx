@@ -3,18 +3,22 @@ import styled from "styled-components";
 import { Logo } from "./Logo";
 import { navLinks } from "./routes";
 import { NavLink } from "react-router";
+import Cart from "./Cart";
 
 function NavBar() {
   return (
     <NavBarHeader>
       <Logo>Shopency</Logo>
-      <NavLinks>
-        {navLinks.map((link) => (
-          <NavButton as={NavLink} to={link.path} key={link.id}>
-            {link.id}
-          </NavButton>
-        ))}
-      </NavLinks>
+      <RightNavBar>
+        <NavLinks>
+          {navLinks.map((link) => (
+            <NavButton as={NavLink} to={link.path} key={link.id}>
+              {link.id}
+            </NavButton>
+          ))}
+        </NavLinks>
+        <Cart />
+      </RightNavBar>
     </NavBarHeader>
   );
 }
@@ -69,6 +73,12 @@ const NavButton = styled(Button)`
   &.active::after {
     width: 100%;
   }
+`;
+
+const RightNavBar = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 30px;
 `;
 
 export default NavBar;

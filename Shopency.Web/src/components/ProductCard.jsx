@@ -15,15 +15,11 @@ const Card = styled.article`
   font-weight: 400;
   line-height: 35px;
   background-color: #1a2b4d;
-  transition: transform 0.5s;
   color: #fb85db;
   h3,
   h5 {
     margin: 10px;
     line-height: 1.2;
-  }
-  &:hover {
-    transform: scale(1.1);
   }
   @media (max-width: 768px) {
     zoom: 0.42;
@@ -36,6 +32,7 @@ const Media = styled.div`
   align-items: center;
   height: 300px;
   background-color: #1a2b4d;
+  transition: transform 0.5s;
   ${({ $bg }) =>
     $bg &&
     css`
@@ -58,6 +55,9 @@ const Media = styled.div`
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  &:hover {
+    transform: scale(1.1);
   }
 `;
 

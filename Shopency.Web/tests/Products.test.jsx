@@ -9,6 +9,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import App from "../src/App";
+import { MemoryRouter, Route, Routes } from "react-router";
+import HomePage from "../src/components/HomePage";
+import Products from "../src/components/Pages/Products";
 
 expect.extend(matchers);
 
@@ -46,11 +49,20 @@ afterAll(() => server.close());
 test("loads products when navigating to the Products page", async () => {
   const user = userEvent.setup();
 
-  render(<App />);
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <Routes>
+        <Route element={<App />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products" element={<Products />} />
+        </Route>
+      </Routes>
+    </MemoryRouter>,
+  );
 
   expect(screen.getByRole("heading", { name: /shop with ease!/i })).toBeInTheDocument();
 
-  await user.click(screen.getByRole("button", { name: /^products$/i }));
+  await user.click(screen.getByRole("link", { name: /^products$/i }));
 
   expect(await screen.findByRole("heading", { name: /^products$/i })).toBeInTheDocument();
 

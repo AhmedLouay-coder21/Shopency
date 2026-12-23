@@ -1,5 +1,6 @@
 import { FaCartPlus } from "react-icons/fa";
 import styled from "styled-components";
+import { useCart } from "./CartContext";
 
 const CartButtonBase = styled.button.attrs({ type: "button" })`
   display: inline-flex;
@@ -38,8 +39,13 @@ const CartButtonBase = styled.button.attrs({ type: "button" })`
 `;
 
 export function CartButton({ children = "Add to cart", ...props }) {
+  const { setCartItemsCount } = useCart();
+
+  function handleAddToCart() {
+    setCartItemsCount((prev) => prev + 1);
+  }
   return (
-    <CartButtonBase {...props}>
+    <CartButtonBase onClick={handleAddToCart} {...props}>
       <FaCartPlus style={{ color: "#fb85db" }} />
       {children}
     </CartButtonBase>
