@@ -10,5 +10,6 @@
         public string? ImageUrl { get; set; }
         public string? BackgroundUrl { get; set; }
         public string? ModelKey { get; set; }
+        public bool IsTopProduct { get; set; }
     }
 }
