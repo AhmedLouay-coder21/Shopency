@@ -2,10 +2,9 @@ import { useState, useEffect } from "react";
 import styled from "styled-components";
 import ProductCard from "../ProductCard";
 
-const ProductsSection = styled.div`
+const ProductsPage = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
 
   background-image:
     linear-gradient(
@@ -34,11 +33,21 @@ const ProductsSection = styled.div`
     background-size: cover;
   }
 `;
+const PAGE_SIZE = 12;
 
 function Products() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [page, setPage] = useState(1);
+
+  const totalPages = Math.ceil(products.length / PAGE_SIZE);
+  const visibleProducts = products.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  function goToPage(nextPage) {
+    setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -73,7 +82,8 @@ function Products() {
     return () => controller.abort();
   }, []);
   return (
-    <ProductsSection>
+    <ProductsPage>
+      <h1 style={{ margin: "100px" }}>Products</h1>
       <div
         style={{
           display: "flex",
@@ -98,7 +108,7 @@ function Products() {
         )}
         {!isLoading &&
           !error &&
-          products.map((product) => {
+          visibleProducts.map((product) => {
             const price = new Intl.NumberFormat("en-US", {
               style: "currency",
               currency: product.currencyCode,
@@ -117,7 +127,37 @@ function Products() {
             );
           })}
       </div>
-    </ProductsSection>
+      {totalPages > 1 && (
+        <nav
+          aria-label="Product pages"
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            gap: "0.5rem",
+            padding: "2rem",
+          }}
+        >
+          <button disabled={page === 1} onClick={() => goToPage(page - 1)}>
+            Previous
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+            <button
+              key={n}
+              onClick={() => goToPage(n)}
+              aria-current={n === page ? "page" : undefined}
+              style={{ fontWeight: n === page ? "bold" : "normal" }}
+            >
+              {n}
+            </button>
+          ))}
+
+          <button disabled={page === totalPages} onClick={() => goToPage(page + 1)}>
+            Next
+          </button>
+        </nav>
+      )}
+    </ProductsPage>
   );
 }
 export default Products;
