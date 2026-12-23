@@ -6,5 +6,6 @@ namespace Shopency.Api.Interfaces
     {
         Task<IReadOnlyList<ProductResponse>> GetAllProductsAsync(CancellationToken cancellationToken);
         Task<ProductResponse?> GetProductByIdAsync(int id, CancellationToken cancellationToken);
+        Task<IReadOnlyList<ProductResponse>> GetTopProductsAsync(CancellationToken cancellationToken);
     }
 }

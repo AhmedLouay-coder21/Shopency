@@ -39,5 +39,13 @@ namespace Shopency.Api.Controllers
 
             return Ok(product);
         }
+        [HttpGet("top")]
+        [ProducesResponseType(typeof(IReadOnlyList<ProductResponse>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<IReadOnlyList<ProductResponse>>> GetTopProducts(
+            CancellationToken cancellationToken)
+        {
+            var products = await _productService.GetTopProductsAsync(cancellationToken);
+            return Ok(products);
+        }
     }
 }

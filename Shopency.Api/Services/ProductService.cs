@@ -47,5 +47,24 @@ namespace Shopency.Api.Services
                     product.ModelKey))
                 .FirstOrDefaultAsync(cancellationToken);
         }
+        public async Task<IReadOnlyList<ProductResponse>> GetTopProductsAsync(
+            CancellationToken cancellationToken)
+        {
+            return await _context.Products
+                .AsNoTracking()
+                .Where(product => product.IsTopProduct)
+                .OrderBy(product => product.Id)
+                .Take(3)
+                .Select(product => new ProductResponse(
+                    product.Id,
+                    product.Name,
+                    product.Price,
+                    product.CurrencyCode,
+                    product.Description,
+                    product.ImageUrl,
+                    product.BackgroundUrl,
+                    product.ModelKey))
+                .ToListAsync(cancellationToken);
+        }
     }
 }

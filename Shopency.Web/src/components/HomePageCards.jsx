@@ -20,7 +20,7 @@ export function HomePageCards() {
 
     async function loadProducts() {
       try {
-        const response = await fetch("/api/products", {
+        const response = await fetch("/api/products/top", {
           signal: controller.signal,
         });
         if (!response.ok) {
