@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import { CartContext } from "./components/CartContext";
 import { useState } from "react";
 import { useEffect } from "react";
+import { ToastProvider } from "./components/Toast";
 
 const AppLayout = styled.div`
   --navbar-height: 80px;
@@ -29,13 +30,23 @@ const UseLocalStorage = (key, initialValue) => {
 
 function App() {
   const [cartItemsCount, setCartItemsCount] = UseLocalStorage("cartItemsCount", 0);
+  const [cartItems, setCartItems] = UseLocalStorage("cartItems", []);
   return (
-    <CartContext.Provider value={{ cartItemsCount, setCartItemsCount }}>
-      <AppLayout>
-        <NavBar location={location} />
-        <Outlet />
-        <Footer />
-      </AppLayout>
+    <CartContext.Provider
+      value={{
+        cartItemsCount,
+        setCartItemsCount,
+        cartItems,
+        setCartItems,
+      }}
+    >
+      <ToastProvider>
+        <AppLayout>
+          <NavBar location={location} />
+          <Outlet />
+          <Footer />
+        </AppLayout>
+      </ToastProvider>
     </CartContext.Provider>
   );
 }

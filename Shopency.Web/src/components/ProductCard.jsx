@@ -114,7 +114,7 @@ function ProductCard({
           }}
         >
           {price && <h5>{price}</h5>}
-          <CartButton />
+          <CartButton item={{ name, price, image }} />
         </div>
         {children}
       </Body>

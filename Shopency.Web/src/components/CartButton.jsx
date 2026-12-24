@@ -1,6 +1,7 @@
 import { FaCartPlus } from "react-icons/fa";
 import styled from "styled-components";
 import { useCart } from "./CartContext";
+import { useToast } from "./Toast";
 
 const CartButtonBase = styled.button.attrs({ type: "button" })`
   display: inline-flex;
@@ -38,11 +39,23 @@ const CartButtonBase = styled.button.attrs({ type: "button" })`
   }
 `;
 
-export function CartButton({ children = "Add to cart", ...props }) {
-  const { setCartItemsCount } = useCart();
+export function CartButton({ children = "Add to cart", item, ...props }) {
+  const { setCartItemsCount, setCartItems } = useCart();
+  const showToast = useToast();
 
   function handleAddToCart() {
+    const price = Number(String(item.price).replace(/[^0-9.]/g, ""));
+    showToast("An Item was Added to cart Successfully");
     setCartItemsCount((prev) => prev + 1);
+    setCartItems((prev) => {
+      const exists = prev.some((i) => i.id === item.name);
+
+      if (exists) {
+        return prev.map((i) => (i.id === item.name ? { ...i, quantity: i.quantity + 1 } : i));
+      }
+
+      return [...prev, { ...item, id: item.name, price, quantity: 1 }];
+    });
   }
   return (
     <CartButtonBase onClick={handleAddToCart} {...props}>
