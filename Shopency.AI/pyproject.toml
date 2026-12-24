@@ -1,0 +1,17 @@
+[project]
+name = "shopency-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "AhmedLouay-coder21", email = "140275085+AhmedLouay-coder21@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+shopency-ai = "shopency_ai:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
