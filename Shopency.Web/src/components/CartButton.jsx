@@ -40,13 +40,12 @@ const CartButtonBase = styled.button.attrs({ type: "button" })`
 `;
 
 export function CartButton({ children = "Add to cart", item, ...props }) {
-  const { setCartItemsCount, setCartItems } = useCart();
+  const { setCartItems } = useCart();
   const showToast = useToast();
 
   function handleAddToCart() {
     const price = Number(String(item.price).replace(/[^0-9.]/g, ""));
     showToast("An Item was Added to cart Successfully");
-    setCartItemsCount((prev) => prev + 1);
     setCartItems((prev) => {
       const exists = prev.some((i) => i.id === item.name);
 
@@ -57,6 +56,7 @@ export function CartButton({ children = "Add to cart", item, ...props }) {
       return [...prev, { ...item, id: item.name, price, quantity: 1 }];
     });
   }
+
   return (
     <CartButtonBase onClick={handleAddToCart} {...props}>
       <FaCartPlus style={{ color: "#fb85db" }} />

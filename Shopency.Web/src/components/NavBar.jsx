@@ -4,6 +4,7 @@ import { Logo } from "./Logo";
 import { navLinks } from "./routes";
 import { NavLink } from "react-router";
 import Cart from "./Cart";
+import ChatBox from "./ChatBox";
 
 function NavBar() {
   return (
@@ -17,6 +18,7 @@ function NavBar() {
             </NavButton>
           ))}
         </NavLinks>
+        <ChatBox />
         <Cart />
       </RightNavBar>
     </NavBarHeader>

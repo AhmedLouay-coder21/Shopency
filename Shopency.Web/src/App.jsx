@@ -29,13 +29,10 @@ const UseLocalStorage = (key, initialValue) => {
 };
 
 function App() {
-  const [cartItemsCount, setCartItemsCount] = UseLocalStorage("cartItemsCount", 0);
   const [cartItems, setCartItems] = UseLocalStorage("cartItems", []);
   return (
     <CartContext.Provider
       value={{
-        cartItemsCount,
-        setCartItemsCount,
         cartItems,
         setCartItems,
       }}

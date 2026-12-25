@@ -1,6 +1,8 @@
 import requests
 
 actions = []
+cart = []
+
 def add_to_cart(product_id: int, quantity: int):
     """Adds a product to the user's cart."""
     response = requests.get(f'http://localhost:5057/api/products/{product_id}')
@@ -8,7 +10,7 @@ def add_to_cart(product_id: int, quantity: int):
     if not response.ok:
         return "Product not found"
 
-    { "type": "add", "product": response.json(), "quantity": quantity }
+    actions.append({"type": "add", "product": response.json(), "quantity": quantity})
     return response.json()
 
 def remove_from_cart(product_id: int, quantity: int):
@@ -40,3 +42,7 @@ def search_products(search: str = None, max_price: float = None, min_price : flo
         return "Product not found"
 
     return response.json()
+
+def get_cart():
+    """Returns the items currently in the user's cart."""
+    return {"items": cart}

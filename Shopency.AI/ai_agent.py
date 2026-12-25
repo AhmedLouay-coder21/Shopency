@@ -2,7 +2,7 @@ from google import genai
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from tools import actions, add_to_cart, remove_from_cart, get_top_products, search_products
+from tools import actions, cart, add_to_cart, remove_from_cart, get_top_products, search_products, get_cart
 
 
 
@@ -18,11 +18,12 @@ Help users find products and add them to or remove them from their cart.
 - Before changing the cart, search for the product to get its ID.
 - If no quantity is given, use 1.
 - If several products match, list them and ask the user which one they mean.
-- You can't see the cart's contents, so don't guess what's in it.
+- Call get_cart to check what's in the cart.
+- Never make up item's quantities in teh cart
 - Only say a change was made if the tool succeeded.
 - When recommending a product, briefly say why.
 - Greetings are fine, but politely decline requests unrelated to the store."""
-tools = [add_to_cart, remove_from_cart, get_top_products, search_products]
+tools = [add_to_cart, remove_from_cart, get_top_products, search_products, get_cart]
 chats = {}
 
 # Setting up FastAPI
@@ -37,10 +38,12 @@ app.add_middleware(
 class ChatRequest(BaseModel):
     message: str
     conversation_id: str
+    cart: list[dict] = []
 
 @app.post("/chat")
 def chat(request: ChatRequest):
     actions.clear()
+    cart[:] = request.cart
 
     if request.conversation_id not in chats:
         chats[request.conversation_id] = client.chats.create(

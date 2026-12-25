@@ -6,7 +6,8 @@ import { FaTimes } from "react-icons/fa";
 import { useToast } from "./Toast";
 
 function Cart() {
-  const { cartItemsCount, cartItems = [], setCartItems, setCartItemsCount } = useCart();
+  const { cartItems = [], setCartItems } = useCart();
+  const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const closeCart = () => setIsCartOpen(false);
   const showToast = useToast();
@@ -16,11 +17,9 @@ function Cart() {
     if (!item) return;
 
     setCartItems((prev) => prev.filter((i) => i.id !== id));
-    setCartItemsCount((prev) => prev - item.quantity);
   }
   function handleCheckOut() {
     setCartItems([]);
-    setCartItemsCount(0);
     showToast("Items checked out successfully!");
   }
 
@@ -28,7 +27,7 @@ function Cart() {
     <div>
       <CartButton onClick={() => setIsCartOpen(true)} aria-label="Open cart">
         <BsCart2 />
-        <CartNumber>{cartItemsCount}</CartNumber>
+        <CartNumber>{count}</CartNumber>
       </CartButton>
 
       <Backdrop $active={isCartOpen} onClick={closeCart} />
