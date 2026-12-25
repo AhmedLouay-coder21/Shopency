@@ -7,7 +7,12 @@ authors = [
     { name = "AhmedLouay-coder21", email = "140275085+AhmedLouay-coder21@users.noreply.github.com" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "fastapi>=0.168.4",
+    "google-genai>=3.12.0",
+    "requests>=2.34.2",
+    "uvicorn>=0.58.0",
+]
 
 [project.scripts]
 shopency-ai = "shopency_ai:main"
