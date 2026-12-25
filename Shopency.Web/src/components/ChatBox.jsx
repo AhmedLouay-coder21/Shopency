@@ -72,6 +72,7 @@ export default function ChatBox() {
             message,
             conversation_id: conversationId,
             cart: cartItems,
+            history: messages.slice(1), // skip the greeting
           }),
         },
       );

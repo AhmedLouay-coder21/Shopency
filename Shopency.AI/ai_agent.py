@@ -26,7 +26,6 @@ Help users find products and add them to or remove them from their cart.
 - When recommending a product, briefly say why.
 - Greetings are fine, but politely decline requests unrelated to the store."""
 tools = [add_to_cart, remove_from_cart, get_top_products, search_products, get_cart]
-chats = {}
 
 # Setting up FastAPI
 app = FastAPI()
@@ -45,18 +44,25 @@ class ChatRequest(BaseModel):
     message: str
     conversation_id: str
     cart: list[dict] = []
+    history: list[dict] = []
 
 @app.post("/chat")
 def chat(request: ChatRequest):
     actions.clear()
     cart[:] = request.cart
 
-    if request.conversation_id not in chats:
-        chats[request.conversation_id] = client.chats.create(
-            model=model,
-            config={"system_instruction": system_instruction, "tools": tools},
-        )
-    response = chats[request.conversation_id].send_message(request.message)
+    # Vercel may not keep memory between requests, so React sends the history
+    session = client.chats.create(
+        model=model,
+        config={"system_instruction": system_instruction, "tools": tools},
+        history=[
+            {
+                "role": "user" if m["role"] == "user" else "model",
+                "parts": [{"text": m["text"]}],
+            }
+            for m in request.history
+        ],
+    )
+    response = session.send_message(request.message)
 
     return {"reply": response.text, "actions": actions}
-    
