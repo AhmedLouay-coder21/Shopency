@@ -15,10 +15,13 @@ namespace Shopency.Api.Services
         }
 
         public async Task<IReadOnlyList<ProductResponse>> GetAllProductsAsync(
-            CancellationToken cancellationToken)
+            string? search, decimal? minPrice, decimal? maxPrice, CancellationToken cancellationToken)
         {
             return await _context.Products
                 .AsNoTracking()
+                .Where(product => search == null || product.Name.Contains(search))
+                .Where(product => minPrice == null || product.Price >= minPrice)
+                .Where(product => maxPrice == null || product.Price <= maxPrice)
                 .Select(product => new ProductResponse(
                     product.Id,
                     product.Name,

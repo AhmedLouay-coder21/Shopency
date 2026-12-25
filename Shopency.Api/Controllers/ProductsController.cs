@@ -18,9 +18,9 @@ namespace Shopency.Api.Controllers
         [HttpGet]
         [ProducesResponseType(typeof(IReadOnlyList<ProductResponse>), StatusCodes.Status200OK)]
         public async Task<ActionResult<IReadOnlyList<ProductResponse>>> GetAllProducts(
-            CancellationToken cancellationToken)
+            string? search, decimal? minPrice, decimal? maxPrice, CancellationToken cancellationToken)
         {
-            var products = await _productService.GetAllProductsAsync(cancellationToken);
+            var products = await _productService.GetAllProductsAsync(search, minPrice, maxPrice, cancellationToken);
             return Ok(products);
         }
 
