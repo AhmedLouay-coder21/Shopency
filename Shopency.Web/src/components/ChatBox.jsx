@@ -63,15 +63,18 @@ export default function ChatBox() {
     setMessage("");
 
     try {
-      const response = await fetch("http://localhost:8000/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message,
-          conversation_id: conversationId,
-          cart: cartItems,
-        }),
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_AI_URL || "http://localhost:8000"}/chat`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message,
+            conversation_id: conversationId,
+            cart: cartItems,
+          }),
+        },
+      );
       if (!response.ok) throw new Error();
       const data = await response.json();
       addMessage("agent", data.reply || "Done.");
