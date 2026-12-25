@@ -1,0 +1,53 @@
+from google import genai
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from tools import actions, add_to_cart, remove_from_cart, get_top_products, search_products
+
+
+
+# Google gemini setup
+client = genai.Client()
+model="gemini-3.5-flash-lite"
+
+# Setting up the system
+system_instruction = """You are the AI shopping assistant for Shopency, an online store.
+Help users find products and add them to or remove them from their cart.
+
+- Get product information only from your tools, and never make it up.
+- Before changing the cart, search for the product to get its ID.
+- If no quantity is given, use 1.
+- If several products match, list them and ask the user which one they mean.
+- You can't see the cart's contents, so don't guess what's in it.
+- Only say a change was made if the tool succeeded.
+- When recommending a product, briefly say why.
+- Greetings are fine, but politely decline requests unrelated to the store."""
+tools = [add_to_cart, remove_from_cart, get_top_products, search_products]
+chats = {}
+
+# Setting up FastAPI
+app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+class ChatRequest(BaseModel):
+    message: str
+    conversation_id: str
+
+@app.post("/chat")
+def chat(request: ChatRequest):
+    actions.clear()
+
+    if request.conversation_id not in chats:
+        chats[request.conversation_id] = client.chats.create(
+            model=model,
+            config={"system_instruction": system_instruction, "tools": tools},
+        )
+    response = chats[request.conversation_id].send_message(request.message)
+
+    return {"reply": response.text, "actions": actions}
+    
