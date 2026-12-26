@@ -197,9 +197,15 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/inter':
-        specifier: ^5.3.2
-        version: 5.3.2
+      '@fontsource/oxanium':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/rubik':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/rubik-glitch':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@react-three/drei':
         specifier: ^10.7.9
         version: 10.7.9(@react-three/fiber@9.8.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0))(@types/react@19.3.3)(@types/three@0.187.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
@@ -300,8 +306,14 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/inter@5.3.2':
-    resolution: {integrity: sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w==}
+  '@fontsource/oxanium@5.3.1':
+    resolution: {integrity: sha512-7//0RvfzRHXf5CS0nQ0R3Ccov1PYr3EhUyOIYBDmxlpXkFjdpnBJH+oh82TKmu3AUaGT+QUUxvJ/jJAUXvHqqg==}
+
+  '@fontsource/rubik-glitch@5.3.1':
+    resolution: {integrity: sha512-GmMEIqWgYbdUNVCpqhaoBGm/2tpBUl+NaCr15Q05nyRHuNxTa21RYwsiN4VuhzRLX9r0hpmHaydriXh5P90wow==}
+
+  '@fontsource/rubik@5.3.1':
+    resolution: {integrity: sha512-QU6umDA1tqXYF9ryLhGa7VzA2BIV6fsALfEICmj4B89N+x4cT9utW07gm1JE0raPl3FqPfbnrXoLUGEKNaiksA==}
 
   '@inquirer/ansi@2.1.2':
     resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
@@ -2063,7 +2075,11 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource/inter@5.3.2': {}
+  '@fontsource/oxanium@5.3.1': {}
+
+  '@fontsource/rubik-glitch@5.3.1': {}
+
+  '@fontsource/rubik@5.3.1': {}
 
   '@inquirer/ansi@2.1.2': {}
 
