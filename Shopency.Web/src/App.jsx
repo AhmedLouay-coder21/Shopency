@@ -13,6 +13,10 @@ const AppLayout = styled.div`
   @media (max-width: 768px) {
     --navbar-height: 64px;
   }
+
+  @media (max-width: 600px) {
+    --navbar-height: 104px;
+  }
 `;
 
 const UseLocalStorage = (key, initialValue) => {

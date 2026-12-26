@@ -86,6 +86,12 @@ const CartButton = styled.button`
   font-weight: 600;
   cursor: pointer;
 
+  @media (max-width: 600px) {
+    margin: 0;
+    padding: 4px 0 4px 4px;
+    font-size: 1.4rem;
+  }
+
   &:hover {
     filter: drop-shadow(0 0 8px #f739c5);
   }
@@ -103,6 +109,13 @@ const CartNumber = styled.span`
   background: black;
   color: #f739c5;
   font-size: 1rem;
+
+  @media (max-width: 600px) {
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    font-size: 0.7rem;
+  }
 `;
 
 const Backdrop = styled.div`
@@ -128,7 +141,6 @@ const OpenCart = styled.div`
   padding: 1.5rem;
   overflow-y: auto;
 
-  /* night sky into sunset, like your page background */
   background: linear-gradient(180deg, #171529 0%, #2b2142 60%, #6b3b5c 100%);
 
   transform: translateX(${({ $active }) => ($active ? "0" : "100%")});

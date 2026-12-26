@@ -9,78 +9,108 @@ import ChatBox from "./ChatBox";
 function NavBar() {
   return (
     <NavBarHeader>
-      <Logo>Shopency</Logo>
-      <RightNavBar>
-        <NavLinks>
-          {navLinks.map((link) => (
-            <NavButton as={NavLink} to={link.path} key={link.id}>
-              {link.id}
-            </NavButton>
-          ))}
-        </NavLinks>
+      <NavLogo>Shopency</NavLogo>
+      <NavLinks aria-label="Main">
+        {navLinks.map((link) => (
+          <NavButton as={NavLink} to={link.path} key={link.id}>
+            {link.id}
+          </NavButton>
+        ))}
+      </NavLinks>
+      <Actions>
         <ChatBox />
         <Cart />
-      </RightNavBar>
+      </Actions>
     </NavBarHeader>
   );
 }
 
 const NavBarHeader = styled.header`
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "logo links actions";
   align-items: center;
-  gap: clamp(8px, 3vw, 10%);
-  padding: clamp(0.5em, 2vw, 1em);
-  margin-bottom: 0;
+  column-gap: 30px;
+  padding: 0 clamp(0.75rem, 2vw, 1rem);
   box-sizing: border-box;
   width: 100%;
+  height: var(--navbar-height);
   position: relative;
   z-index: 10;
-  height: var(--navbar-height);
+
+  @media (max-width: 600px) {
+    column-gap: 6px;
+    padding: 0 8px;
+  }
+`;
+
+const NavLogo = styled(Logo)`
+  grid-area: logo;
+  justify-self: start;
+
+  @media (max-width: 600px) {
+    font-size: clamp(1rem, 5.2vw, 1.75rem);
+  }
 `;
 
 const NavLinks = styled.nav`
+  grid-area: links;
   display: flex;
   align-items: center;
-  gap: clamp(4px, 3vw, 50px);
-  min-width: 0;
+  gap: clamp(8px, 3vw, 50px);
+
+  @media (max-width: 600px) {
+    gap: 2px;
+  }
 `;
 
 const NavButton = styled(Button)`
   && {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: auto;
-    min-width: 0;
-    flex: 0 1 auto;
-    margin: 0;
-    padding: clamp(2px, 1vw, 8px) clamp(2px, 1.2vw, 16px);
-    font-size: clamp(0.65rem, 3vw, 1rem);
+    height: 40px;
+    padding: 0 12px;
+    font-size: 1rem;
     white-space: nowrap;
-    transition: color 0.3s ease;
     text-decoration: none;
+
+    @media (max-width: 600px) {
+      height: 32px;
+      padding: 0 clamp(4px, 1.5vw, 12px);
+      font-size: clamp(0.75rem, 3.5vw, 0.95rem);
+    }
   }
 
   &::after {
     content: "";
     position: absolute;
-    bottom: -5px;
+    bottom: 0;
     left: 0;
-    width: ${(p) => (p.$active ? "100%" : "0")};
+    width: 0;
     height: 2px;
     background-color: #f739c5;
     transition: width 0.3s ease;
-    width: 0;
   }
   &.active::after {
     width: 100%;
   }
+  &:focus-visible {
+    outline: 2px solid #f739c5;
+  }
 `;
 
-const RightNavBar = styled.div`
+const Actions = styled.div`
+  grid-area: actions;
   display: flex;
   align-items: center;
   gap: 30px;
+
+  @media (max-width: 600px) {
+    gap: 2px;
+  }
 `;
 
 export default NavBar;
