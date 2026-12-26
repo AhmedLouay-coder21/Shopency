@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 
+const cache = new Map();
+
 export function useProducts(endpoint) {
   const [result, setResult] = useState({
     endpoint: null,
     products: [],
     error: null,
   });
+  const cached = cache.get(apiEndpoint);
 
   useEffect(() => {
+    if (cache.has(apiEndpoint)) return;
     const controller = new AbortController();
 
     async function loadProducts() {
@@ -22,6 +26,7 @@ export function useProducts(endpoint) {
           throw new Error("The product API returned an invalid response.");
         }
 
+        cache.set(apiEndpoint, data);
         setResult({ endpoint, products: data, error: null });
       } catch (requestError) {
         if (requestError.name !== "AbortError") {
@@ -38,11 +43,11 @@ export function useProducts(endpoint) {
     return () => controller.abort();
   }, [endpoint]);
 
-  const isLoading = result.endpoint !== endpoint;
+  const isLoading = !cached && result.endpoint !== endpoint;
 
   return {
-    products: isLoading ? [] : result.products,
-    error: isLoading ? null : result.error,
+    products: cached ?? [],
+    error: cached || isLoading ? null : result.error,
     isLoading,
   };
 }
