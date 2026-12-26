@@ -8,9 +8,17 @@ from tools import create_request_tools
 
 
 
-# Google gemini setup
-client = genai.Client()
-model="gemini-3.5-flash-lite"
+# Google gemini setup (created lazily so a missing API key does not crash
+# the function at import time on Vercel)
+client = None
+model = "gemini-3.5-flash-lite"
+
+
+def get_client():
+    global client
+    if client is None:
+        client = genai.Client()
+    return client
 
 # Setting up the system
 system_instruction = """You are the AI shopping assistant for Shopency, an online store.
@@ -34,6 +42,8 @@ app.add_middleware(
         for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
         if origin.strip()
     ],
+    # Vercel preview/production deployments get a unique *.vercel.app host
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -44,12 +54,17 @@ class ChatRequest(BaseModel):
     cart: list[dict] = Field(default_factory=list)
     history: list[dict] = Field(default_factory=list)
 
+@app.get("/")
+def health():
+    return {"status": "ok"}
+
+
 @app.post("/chat")
 def chat(request: ChatRequest):
     request_tools, request_actions = create_request_tools(request.cart)
 
     # Vercel may not keep memory between requests, so React sends the history
-    session = client.chats.create(
+    session = get_client().chats.create(
         model=model,
         config={"system_instruction": system_instruction, "tools": request_tools},
         history=[

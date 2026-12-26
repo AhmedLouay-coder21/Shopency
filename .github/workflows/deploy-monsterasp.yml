@@ -22,10 +22,9 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: publish api
-        run: dotnet publish Shopency.Api/Shopency.Api.csproj --configuration Release --output ./publish --runtime win-x86 --self-contained false
+        run: dotnet publish Shopency.Api/Shopency.Api.csproj --configuration Release --output ./publish --runtime win-x86 --self-contained true
 
       - name: check monsterasp credentials
-        id: credentials
         shell: pwsh
         env:
           WEBSITE_NAME: ${{ secrets.WEBSITE_NAME }}
@@ -36,15 +35,11 @@ jobs:
           $required = @("WEBSITE_NAME", "SERVER_COMPUTER_NAME", "SERVER_USERNAME", "SERVER_PASSWORD")
           $missing = @($required | Where-Object { [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($_)) })
           if ($missing.Count -gt 0) {
-            "ready=false" >> $env:GITHUB_OUTPUT
-            Write-Host "deployment skipped; add these repository secrets first: $($missing -join ', ')"
-          } else {
-            "ready=true" >> $env:GITHUB_OUTPUT
+            throw "deployment failed; add these repository secrets first: $($missing -join ', ')"
           }
 
       - name: deploy api to monsterasp
-        if: steps.credentials.outputs.ready == 'true'
-        uses: rasmusbuchholdt/simply-web-deploy@2.1.0
+        uses: rasmusbuchholdt/simply-web-deploy@2.2.0
         with:
           website-name: ${{ secrets.WEBSITE_NAME }}
           server-computer-name: ${{ secrets.SERVER_COMPUTER_NAME }}

@@ -18,7 +18,12 @@ namespace Shopency.Api
 
             var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
             builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
-                policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
+                policy.SetIsOriginAllowed(origin =>
+                        allowedOrigins.Contains(origin) ||
+                        (Uri.TryCreate(origin, UriKind.Absolute, out var uri) &&
+                         uri.Host.EndsWith(".vercel.app", StringComparison.OrdinalIgnoreCase)))
+                    .AllowAnyHeader()
+                    .AllowAnyMethod()));
 
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             if (string.IsNullOrWhiteSpace(connectionString))
@@ -61,6 +66,7 @@ namespace Shopency.Api
             app.UseAuthorization();
 
             app.MapControllers();
+            app.MapGet("/", () => Results.Ok(new { status = "ok" }));
 
             await app.RunAsync();
         }

@@ -64,7 +64,7 @@ export default function ChatBox() {
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_AI_URL || "http://localhost:8000"}/chat`,
+        `${(import.meta.env.VITE_AI_URL || "http://localhost:8000").replace(/\/$/, "")}/chat`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
