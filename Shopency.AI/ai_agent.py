@@ -1,14 +1,24 @@
+import os
+
 from google import genai
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from tools import actions, cart, add_to_cart, remove_from_cart, get_top_products, search_products, get_cart
+from pydantic import BaseModel, Field
+from tools import create_request_tools
 
 
 
-# Google gemini setup
-client = genai.Client()
-model="gemini-3.5-flash-lite"
+# Google gemini setup (created lazily so a missing API key does not crash
+# the function at import time on Vercel)
+client = None
+model = "gemini-3.5-flash-lite"
+
+
+def get_client():
+    global client
+    if client is None:
+        client = genai.Client()
+    return client
 
 # Setting up the system
 system_instruction = """You are the AI shopping assistant for Shopency, an online store.
@@ -23,14 +33,17 @@ Help users find products and add them to or remove them from their cart.
 - Only say a change was made if the tool succeeded.
 - When recommending a product, briefly say why.
 - Greetings are fine, but politely decline requests unrelated to the store."""
-tools = [add_to_cart, remove_from_cart, get_top_products, search_products, get_cart]
-chats = {}
-
 # Setting up FastAPI
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        origin.strip()
+        for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+        if origin.strip()
+    ],
+    # Vercel preview/production deployments get a unique *.vercel.app host
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -38,19 +51,30 @@ app.add_middleware(
 class ChatRequest(BaseModel):
     message: str
     conversation_id: str
-    cart: list[dict] = []
+    cart: list[dict] = Field(default_factory=list)
+    history: list[dict] = Field(default_factory=list)
+
+@app.get("/")
+def health():
+    return {"status": "ok"}
+
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-    actions.clear()
-    cart[:] = request.cart
+    request_tools, request_actions = create_request_tools(request.cart)
 
-    if request.conversation_id not in chats:
-        chats[request.conversation_id] = client.chats.create(
-            model=model,
-            config={"system_instruction": system_instruction, "tools": tools},
-        )
-    response = chats[request.conversation_id].send_message(request.message)
+    # Vercel may not keep memory between requests, so React sends the history
+    session = get_client().chats.create(
+        model=model,
+        config={"system_instruction": system_instruction, "tools": request_tools},
+        history=[
+            {
+                "role": "user" if m["role"] == "user" else "model",
+                "parts": [{"text": m["text"]}],
+            }
+            for m in request.history
+        ],
+    )
+    response = session.send_message(request.message)
 
-    return {"reply": response.text, "actions": actions}
-    
+    return {"reply": response.text, "actions": request_actions}

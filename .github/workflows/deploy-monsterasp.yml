@@ -1,0 +1,47 @@
+name: deploy api to monsterasp
+
+on:
+  push:
+    branches:
+      - deploy
+    paths:
+      - "Shopency.Api/**"
+      - ".github/workflows/deploy-monsterasp.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: set up .net 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: publish api
+        run: dotnet publish Shopency.Api/Shopency.Api.csproj --configuration Release --output ./publish --runtime win-x86 --self-contained true
+
+      - name: check monsterasp credentials
+        shell: pwsh
+        env:
+          WEBSITE_NAME: ${{ secrets.WEBSITE_NAME }}
+          SERVER_COMPUTER_NAME: ${{ secrets.SERVER_COMPUTER_NAME }}
+          SERVER_USERNAME: ${{ secrets.SERVER_USERNAME }}
+          SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
+        run: |
+          $required = @("WEBSITE_NAME", "SERVER_COMPUTER_NAME", "SERVER_USERNAME", "SERVER_PASSWORD")
+          $missing = @($required | Where-Object { [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($_)) })
+          if ($missing.Count -gt 0) {
+            throw "deployment failed; add these repository secrets first: $($missing -join ', ')"
+          }
+
+      - name: deploy api to monsterasp
+        uses: rasmusbuchholdt/simply-web-deploy@2.2.0
+        with:
+          website-name: ${{ secrets.WEBSITE_NAME }}
+          server-computer-name: ${{ secrets.SERVER_COMPUTER_NAME }}
+          server-username: ${{ secrets.SERVER_USERNAME }}
+          server-password: ${{ secrets.SERVER_PASSWORD }}

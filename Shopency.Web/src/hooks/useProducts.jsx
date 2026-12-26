@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 const cache = new Map();
 
 export function useProducts(endpoint) {
+  const apiBaseUrl = import.meta.env.VITE_API_URL?.replace(/\/$/, "") ?? "";
+  const apiEndpoint = `${apiBaseUrl}${endpoint}`;
   const [result, setResult] = useState({
     endpoint: null,
     products: [],
@@ -16,7 +18,7 @@ export function useProducts(endpoint) {
 
     async function loadProducts() {
       try {
-        const response = await fetch(endpoint, { signal: controller.signal });
+        const response = await fetch(apiEndpoint, { signal: controller.signal });
         if (!response.ok) {
           throw new Error(`Product request failed with status ${response.status}.`);
         }
@@ -41,7 +43,7 @@ export function useProducts(endpoint) {
 
     loadProducts();
     return () => controller.abort();
-  }, [endpoint]);
+  }, [endpoint, apiEndpoint]);
 
   const isLoading = !cached && result.endpoint !== endpoint;
 
