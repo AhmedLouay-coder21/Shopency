@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import styled, { keyframes } from "styled-components";
 
 const ToastContext = createContext(null);
-const Duration = 4500;
+const Duration = 2500;
 
 export function ToastProvider({ children }) {
   const [toast, setToast] = useState(null);
@@ -40,7 +40,7 @@ const shrink = keyframes`
 
 const Region = styled.div`
   position: fixed;
-  top: 24px;
+  top: 74px;
   right: 24px;
   z-index: 1100;
   pointer-events: none;
