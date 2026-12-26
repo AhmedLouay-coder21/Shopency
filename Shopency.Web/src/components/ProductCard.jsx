@@ -1,4 +1,5 @@
 import styled, { css } from "styled-components";
+import { Link } from "react-router";
 import Models from "./Models";
 import { CartButton } from "./CartButton";
 
@@ -72,6 +73,26 @@ const Body = styled.div`
   min-width: 0;
 `;
 
+const MediaLink = styled(Link)`
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  &:focus-visible {
+    outline: 2px solid #f739c5;
+    outline-offset: -2px;
+  }
+`;
+
+const TitleLink = styled(Link)`
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
 const Description = styled.p`
   margin: 10px;
   font-size: 0.85rem;
@@ -83,6 +104,7 @@ const Description = styled.p`
 `;
 
 function ProductCard({
+  id,
   name,
   price,
   model = "",
@@ -99,11 +121,23 @@ function ProductCard({
   else if (model) mediaContent = <Models model={model} />;
   else if (image) mediaContent = <img src={image} alt={imageAlt ?? name} loading="lazy" />;
 
+  const productUrl = id != null ? `/products/${id}` : null;
+
   return (
     <Card {...props}>
-      {mediaContent && <Media $bg={background}>{mediaContent}</Media>}
+      {mediaContent && (
+        <Media $bg={background}>
+          {productUrl ? (
+            <MediaLink to={productUrl} aria-label={`View ${name} details`}>
+              {mediaContent}
+            </MediaLink>
+          ) : (
+            mediaContent
+          )}
+        </Media>
+      )}
       <Body>
-        <h3>{name}</h3>
+        <h3>{productUrl ? <TitleLink to={productUrl}>{name}</TitleLink> : name}</h3>
         {description && <Description title={description}>{description}</Description>}
         <div
           style={{

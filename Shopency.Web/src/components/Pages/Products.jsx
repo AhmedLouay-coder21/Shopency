@@ -93,6 +93,7 @@ function Products() {
             return (
               <ProductCard
                 key={product.id}
+                id={product.id}
                 style={{ margin: "10px" }}
                 name={product.name}
                 price={price}
