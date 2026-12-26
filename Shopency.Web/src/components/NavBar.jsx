@@ -2,14 +2,16 @@ import { Button } from "./Button";
 import styled from "styled-components";
 import { Logo } from "./Logo";
 import { navLinks } from "./routes";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import Cart from "./Cart";
 import ChatBox from "./ChatBox";
 
 function NavBar() {
   return (
     <NavBarHeader>
-      <NavLogo>Shopency</NavLogo>
+      <NavLogo as={Link} to="/" aria-label="Shopency home">
+        Shopency
+      </NavLogo>
       <NavLinks aria-label="Main">
         {navLinks.map((link) => (
           <NavButton as={NavLink} to={link.path} key={link.id}>
@@ -47,6 +49,8 @@ const NavBarHeader = styled.header`
 const NavLogo = styled(Logo)`
   grid-area: logo;
   justify-self: start;
+  text-decoration: none;
+  cursor: pointer;
 
   @media (max-width: 600px) {
     font-size: clamp(1rem, 5.2vw, 1.75rem);
