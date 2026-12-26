@@ -15,7 +15,7 @@ const ProductsPage = styled.div`
       rgba(0, 0, 0, 0.6) 40%,
       rgba(0, 0, 0, 0) 100%
     ),
-    url("/HomePage.png");
+    url("/ProductsPage.png");
 
   background-size: 100% 100%;
   background-position: center;
