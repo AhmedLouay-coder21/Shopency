@@ -1,6 +1,7 @@
 import App from "../App";
 import HomePage from "./HomePage";
 import Products from "./Pages/Products";
+import ProductDetail from "./Pages/ProductDetail";
 
 const routes = [
   {
@@ -10,6 +11,7 @@ const routes = [
     children: [
       { index: true, element: <HomePage /> },
       { id: "Products", path: "products", element: <Products /> },
+      { path: "products/:productId", element: <ProductDetail /> },
     ],
   },
 ];

@@ -4,7 +4,7 @@ import PS5 from "./Models/PS5";
 import XboxController from "./Models/XboxController";
 import { useProducts } from "../hooks/useProducts";
 
-const modelComponents = {
+export const modelComponents = {
   airPods: AirPods,
   ps5: PS5,
   xboxController: XboxController,
@@ -48,6 +48,7 @@ export function HomePageCards() {
           return (
             <ProductCard
               key={product.id}
+              id={product.id}
               style={{ margin: "10px" }}
               name={product.name}
               price={price}
