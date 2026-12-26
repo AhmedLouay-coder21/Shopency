@@ -3,6 +3,12 @@ import styled from "styled-components";
 import { FaRobot, FaTimes } from "react-icons/fa";
 import { useCart } from "./CartContext";
 
+const SUGGESTIONS = [
+  "Add both Grand Theft Auto VI controllers to my cart",
+  "Find me a headset under $150",
+  "What's in my cart?",
+];
+
 export default function ChatBox() {
   const { cartItems, setCartItems } = useCart();
   const [message, setMessage] = useState("");
@@ -30,6 +36,12 @@ export default function ChatBox() {
     return () => document.removeEventListener("pointerdown", handleOutsideClick);
   }, []);
 
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener("open-chat", openChat);
+    return () => window.removeEventListener("open-chat", openChat);
+  }, []);
+
   function addMessage(role, text) {
     setMessages((prev) => [...prev, { role, text }]);
   }
@@ -54,24 +66,33 @@ export default function ChatBox() {
     });
   }
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     if (!message.trim() || loading) return;
+    setMessage("");
+    send(message);
+  }
+
+  async function send(text) {
+    if (loading) return;
 
     setLoading(true);
-    addMessage("user", message);
-    setMessage("");
+    addMessage("user", text);
 
     try {
-      const response = await fetch("http://localhost:8000/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message,
-          conversation_id: conversationId,
-          cart: cartItems,
-        }),
-      });
+      const response = await fetch(
+        `${(import.meta.env.VITE_AI_URL || "http://localhost:8000").replace(/\/$/, "")}/chat`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            conversation_id: conversationId,
+            cart: cartItems,
+            history: messages.slice(1), // skip the greeting
+          }),
+        },
+      );
       if (!response.ok) throw new Error();
       const data = await response.json();
       addMessage("agent", data.reply || "Done.");
@@ -109,6 +130,14 @@ export default function ChatBox() {
               </Bubble>
             ))}
             {loading && <Bubble>Thinking...</Bubble>}
+            {!loading &&
+              SUGGESTIONS.filter((text) => !messages.some((msg) => msg.text === text)).map(
+                (text) => (
+                  <Suggestion key={text} type="button" onClick={() => send(text)}>
+                    {text}
+                  </Suggestion>
+                ),
+              )}
             <div ref={bottomRef} />
           </Messages>
           <Form onSubmit={handleSubmit}>
@@ -222,6 +251,23 @@ const Bubble = styled.p`
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.5;
+`;
+
+const Suggestion = styled.button`
+  align-self: flex-end;
+  padding: 8px 12px;
+  color: #f3eaf2;
+  background: transparent;
+  border: 1px solid #e88bd6;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: right;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(232, 139, 214, 0.2);
+  }
 `;
 
 const Form = styled.form`
