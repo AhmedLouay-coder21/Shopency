@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import styled from "styled-components";
 import { FaRobot, FaTimes } from "react-icons/fa";
 import { useCart } from "./CartContext";
+import { useToast } from "./Toast";
 
 const SUGGESTIONS = [
   "Add both Grand Theft Auto VI controllers to my cart",
@@ -11,6 +12,7 @@ const SUGGESTIONS = [
 
 export default function ChatBox() {
   const { cartItems, setCartItems } = useCart();
+  const showToast = useToast();
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([
     {
@@ -97,6 +99,13 @@ export default function ChatBox() {
       const data = await response.json();
       addMessage("agent", data.reply || "Done.");
       data.actions?.forEach(applyAction);
+      if (data.actions?.length > 0) {
+        showToast(
+          data.actions.some((action) => action.type === "add")
+            ? "An Item was Added to cart Successfully"
+            : "Item removed from cart",
+        );
+      }
     } catch {
       addMessage("agent", "Something went wrong. Try again.");
     } finally {
