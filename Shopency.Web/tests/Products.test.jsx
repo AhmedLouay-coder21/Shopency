@@ -60,13 +60,13 @@ test("loads products when navigating to the Products page", async () => {
     </MemoryRouter>,
   );
 
-  expect(screen.getByRole("heading", { name: /shop with ease!/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /The GTA\sVI DualSense/i })).toBeInTheDocument();
 
   await user.click(screen.getByRole("link", { name: /^products$/i }));
 
   expect(await screen.findByRole("heading", { name: /^products$/i })).toBeInTheDocument();
 
-  expect(screen.queryByRole("heading", { name: /shop with ease!/i })).not.toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: /The GTA\sVI DualSense/i })).not.toBeInTheDocument();
 
   expect(await screen.findByText("TestProduct1")).toBeInTheDocument();
   expect(await screen.findByText("TestProduct2")).toBeInTheDocument();
