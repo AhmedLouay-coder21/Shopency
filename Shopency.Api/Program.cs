@@ -8,7 +8,7 @@ namespace Shopency.Api
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -27,12 +27,26 @@ namespace Shopency.Api
                     "Connection string 'DefaultConnection' is missing. Set the ConnectionStrings__DefaultConnection environment variable.");
             }
 
+            if (builder.Environment.IsProduction() &&
+                connectionString.Contains("(localdb)", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException(
+                    "Production is using the development LocalDB connection string. Set ConnectionStrings__DefaultConnection to the hosted database connection string.");
+            }
+
             builder.Services.AddDbContext<ShopencyContext>(options =>
-                options.UseSqlServer(connectionString));
+                options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 
             builder.Services.AddScoped<IProductService, ProductService>();
 
             var app = builder.Build();
+
+            if (app.Environment.IsProduction())
+            {
+                await using var scope = app.Services.CreateAsyncScope();
+                var db = scope.ServiceProvider.GetRequiredService<ShopencyContext>();
+                await db.Database.MigrateAsync();
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -48,7 +62,7 @@ namespace Shopency.Api
 
             app.MapControllers();
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }

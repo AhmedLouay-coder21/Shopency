@@ -3,8 +3,8 @@ import os
 from google import genai
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from tools import actions, cart, add_to_cart, remove_from_cart, get_top_products, search_products, get_cart
+from pydantic import BaseModel, Field
+from tools import create_request_tools
 
 
 
@@ -25,8 +25,6 @@ Help users find products and add them to or remove them from their cart.
 - Only say a change was made if the tool succeeded.
 - When recommending a product, briefly say why.
 - Greetings are fine, but politely decline requests unrelated to the store."""
-tools = [add_to_cart, remove_from_cart, get_top_products, search_products, get_cart]
-
 # Setting up FastAPI
 app = FastAPI()
 app.add_middleware(
@@ -43,18 +41,17 @@ app.add_middleware(
 class ChatRequest(BaseModel):
     message: str
     conversation_id: str
-    cart: list[dict] = []
-    history: list[dict] = []
+    cart: list[dict] = Field(default_factory=list)
+    history: list[dict] = Field(default_factory=list)
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-    actions.clear()
-    cart[:] = request.cart
+    request_tools, request_actions = create_request_tools(request.cart)
 
     # Vercel may not keep memory between requests, so React sends the history
     session = client.chats.create(
         model=model,
-        config={"system_instruction": system_instruction, "tools": tools},
+        config={"system_instruction": system_instruction, "tools": request_tools},
         history=[
             {
                 "role": "user" if m["role"] == "user" else "model",
@@ -65,4 +62,4 @@ def chat(request: ChatRequest):
     )
     response = session.send_message(request.message)
 
-    return {"reply": response.text, "actions": actions}
+    return {"reply": response.text, "actions": request_actions}
