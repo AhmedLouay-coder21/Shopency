@@ -2,10 +2,9 @@ import { Outlet } from "react-router";
 import styled from "styled-components";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
-import { CartContext } from "./components/CartContext";
-import { useState } from "react";
-import { useEffect } from "react";
+import { CartContext } from "./features/cart/CartContext";
 import { ToastProvider } from "./components/Toast";
+import useLocalStorage from "./hooks/useLocalStorage";
 
 const AppLayout = styled.div`
   --navbar-height: 80px;
@@ -19,21 +18,8 @@ const AppLayout = styled.div`
   }
 `;
 
-const UseLocalStorage = (key, initialValue) => {
-  const [value, setValue] = useState(() => {
-    const storedValue = localStorage.getItem(key);
-    return storedValue ? JSON.parse(storedValue) : initialValue;
-  });
-
-  useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(value));
-  }, [key, value]);
-
-  return [value, setValue];
-};
-
 function App() {
-  const [cartItems, setCartItems] = UseLocalStorage("cartItems", []);
+  const [cartItems, setCartItems] = useLocalStorage("cartItems", []);
   return (
     <CartContext.Provider
       value={{

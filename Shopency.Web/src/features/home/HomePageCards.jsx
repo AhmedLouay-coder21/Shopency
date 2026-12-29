@@ -1,8 +1,8 @@
-import ProductCard from "./ProductCard";
-import AirPods from "./Models/AirPods";
-import PS5 from "./Models/PS5";
-import XboxController from "./Models/XboxController";
-import { useProducts } from "../hooks/useProducts";
+import ProductCard from "../../components/ProductCard";
+import AirPods from "../models3d/AirPods";
+import PS5 from "../models3d/PS5";
+import XboxController from "../models3d/XboxController";
+import { useProducts } from "../products/useProducts";
 
 export const modelComponents = {
   airPods: AirPods,

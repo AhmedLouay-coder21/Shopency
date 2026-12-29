@@ -1,9 +1,9 @@
 import { BsCart2 } from "react-icons/bs";
 import styled from "styled-components";
-import { useCart } from "./CartContext";
+import { useCart } from "../../components/CartContext";
 import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
-import { useToast } from "./Toast";
+import { useToast } from "../../components/Toast";
 
 function Cart() {
   const { cartItems = [], setCartItems } = useCart();

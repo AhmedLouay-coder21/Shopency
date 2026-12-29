@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
 import { Link } from "react-router";
-import Models from "./Models";
+import Models from "../features/models3d/ModelViewer";
 import { CartButton } from "./CartButton";
 
 const Card = styled.article`

@@ -1,9 +1,9 @@
 import { Button } from "./Button";
 import styled from "styled-components";
 import { Logo } from "./Logo";
-import { navLinks } from "./routes";
+import { navLinks } from "../routes";
 import { Link, NavLink } from "react-router";
-import Cart from "./Cart";
+import Cart from "../features/cart/Cart";
 import ChatBox from "./ChatBox";
 
 function NavBar() {

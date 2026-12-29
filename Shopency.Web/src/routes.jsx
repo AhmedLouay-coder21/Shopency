@@ -1,4 +1,4 @@
-import App from "../App";
+import App from "./App";
 import HomePage from "./HomePage";
 import Products from "./Pages/Products";
 import ProductDetail from "./Pages/ProductDetail";

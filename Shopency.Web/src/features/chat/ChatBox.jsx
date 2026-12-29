@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import styled from "styled-components";
 import { FaRobot, FaTimes } from "react-icons/fa";
-import { useCart } from "./CartContext";
+import { useCart } from "../features/cart/CartContext";
 import { useToast } from "./Toast";
 
 const SUGGESTIONS = [

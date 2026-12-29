@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import styled from "styled-components";
-import { useProduct } from "../../hooks/useProduct";
+import { useProduct } from "../features/products/useProduct";
 import { modelComponents } from "../HomePageCards";
 import Models from "../Models";
 import { CartButton } from "../CartButton";

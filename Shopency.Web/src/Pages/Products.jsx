@@ -2,7 +2,7 @@ import { useState } from "react";
 import styled from "styled-components";
 import ProductCard from "../ProductCard";
 import Pagination from "../Pagination";
-import { useProducts } from "../../hooks/useProducts";
+import { useProducts } from "../features/products/useProducts";
 
 const ProductsPage = styled.div`
   display: flex;
