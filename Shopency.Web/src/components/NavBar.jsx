@@ -4,7 +4,7 @@ import { Logo } from "./Logo";
 import { navLinks } from "../routes";
 import { Link, NavLink } from "react-router";
 import Cart from "../features/cart/Cart";
-import ChatBox from "./ChatBox";
+import ChatBox from "../features/chat/ChatBox";
 
 function NavBar() {
   return (

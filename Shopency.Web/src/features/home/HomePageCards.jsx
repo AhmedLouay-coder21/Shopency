@@ -1,4 +1,4 @@
-import ProductCard from "../../components/ProductCard";
+import ProductCard from "../products/ProductCard";
 import AirPods from "../models3d/AirPods";
 import PS5 from "../models3d/PS5";
 import XboxController from "../models3d/XboxController";

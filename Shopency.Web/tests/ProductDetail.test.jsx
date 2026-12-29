@@ -9,9 +9,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { MemoryRouter, Route, Routes } from "react-router";
-import ProductDetail from "../src/components/Pages/ProductDetail";
+import ProductDetail from "../src/Pages/ProductDetail";
 import App from "../src/App";
-import HomePage from "../src/components/HomePage";
+import HomePage from "../src/Pages/HomePage";
 
 expect.extend(matchers);
 

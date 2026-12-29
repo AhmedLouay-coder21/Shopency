@@ -1,5 +1,5 @@
 import App from "./App";
-import HomePage from "./HomePage";
+import HomePage from "./Pages/HomePage";
 import Products from "./Pages/Products";
 import ProductDetail from "./Pages/ProductDetail";
 

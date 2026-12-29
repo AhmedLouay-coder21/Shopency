@@ -1,9 +1,9 @@
 import { Link, useParams } from "react-router";
 import styled from "styled-components";
 import { useProduct } from "../features/products/useProduct";
-import { modelComponents } from "../HomePageCards";
-import Models from "../Models";
-import { CartButton } from "../CartButton";
+import { modelComponents } from "../features/home/HomePageCards";
+import Models from "../features/models3d/ModelViewer";
+import { CartButton } from "../features/cart/CartButton";
 
 const DetailPage = styled.div`
   position: relative;

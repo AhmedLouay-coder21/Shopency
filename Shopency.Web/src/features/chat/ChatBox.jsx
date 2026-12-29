@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import styled from "styled-components";
 import { FaRobot, FaTimes } from "react-icons/fa";
-import { useCart } from "../features/cart/CartContext";
-import { useToast } from "./Toast";
+import { useCart } from "../cart/CartContext";
+import { useToast } from "../../components/Toast";
 
 const SUGGESTIONS = [
   "Add both Grand Theft Auto VI controllers to my cart",

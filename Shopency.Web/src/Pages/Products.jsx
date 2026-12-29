@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styled from "styled-components";
-import ProductCard from "../ProductCard";
-import Pagination from "../Pagination";
+import ProductCard from "../features/products/ProductCard";
+import Pagination from "../components/Pagination";
 import { useProducts } from "../features/products/useProducts";
 
 const ProductsPage = styled.div`

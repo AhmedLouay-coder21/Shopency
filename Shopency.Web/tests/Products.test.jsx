@@ -10,8 +10,8 @@ import userEvent from "@testing-library/user-event";
 
 import App from "../src/App";
 import { MemoryRouter, Route, Routes } from "react-router";
-import HomePage from "../src/components/HomePage";
-import Products from "../src/components/Pages/Products";
+import HomePage from "../src/Pages/HomePage";
+import Products from "../src/Pages/Products";
 
 expect.extend(matchers);
 

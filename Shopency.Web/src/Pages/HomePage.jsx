@@ -1,5 +1,5 @@
-import Hero from "./Hero";
-import { HomePageCards } from "./HomePageCards";
+import Hero from "../features/home/Hero";
+import { HomePageCards } from "../features/home/HomePageCards";
 
 function HomePage() {
   return (

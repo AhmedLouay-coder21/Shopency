@@ -1,6 +1,6 @@
 import { FaCartPlus } from "react-icons/fa";
 import styled from "styled-components";
-import { useCart } from "../../components/CartContext";
+import { useCart } from "./CartContext";
 import { useToast } from "../../components/Toast";
 
 const CartButtonBase = styled.button.attrs({ type: "button" })`
